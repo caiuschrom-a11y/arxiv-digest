@@ -1,0 +1,14 @@
+[project]
+name = "arxiv-digest"
+version = "0.1.0"
+description = "Daily arXiv + PubMed digest. Qwen summarizes papers in your subfield. For researchers, journalists, VCs in deep-tech."
+requires-python = ">=3.11"
+dependencies = ["openai>=1.55.0", "click>=8.1.0", "httpx>=0.27.0", "feedparser>=6.0.11", "tenacity>=9.0.0"]
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+[project.scripts]
+arxiv = "src.cli:cli"
